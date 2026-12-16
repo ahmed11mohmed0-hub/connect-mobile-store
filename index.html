@@ -1,0 +1,1567 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="كونكت للتقسيط — موبايلات جديدة، أسعار كاش واضحة، والتقسيط متاح.">
+  <title>كونكت للتقسيط</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #102a43;
+      --navy-2: #183b56;
+      --gold: #b58a43;
+      --gold-light: #ddc49a;
+      --cream: #f7f3eb;
+      --paper: #fffdf9;
+      --text: #172b3a;
+      --muted: #6c7882;
+      --line: #e6ded1;
+      --shadow: 0 18px 50px rgba(16, 42, 67, .09);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 90% 0%, rgba(181,138,67,.11), transparent 28rem),
+        var(--cream);
+      line-height: 1.7;
+    }
+
+    button, input, select { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    [hidden] { display: none !important; }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247,243,235,.93);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(181,138,67,.18);
+    }
+
+    .topbar-inner {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .logo svg { width: 43px; height: 43px; }
+
+    .logo strong {
+      display: block;
+      color: var(--navy);
+      font-size: 25px;
+      line-height: 1.1;
+      font-weight: 800;
+    }
+
+    .logo small {
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--navy-2);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 11px 17px;
+      min-height: 45px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .25s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      color: white;
+      background: var(--navy);
+      box-shadow: 0 8px 22px rgba(16,42,67,.14);
+    }
+
+    .btn-primary:hover { background: var(--navy-2); }
+    .btn-whatsapp { color: white; background: #1c8b5b; }
+
+    .btn-outline {
+      color: var(--navy);
+      border-color: var(--line);
+      background: var(--paper);
+    }
+
+    .btn-outline:hover { border-color: var(--gold); }
+
+    .hero {
+      padding: 66px 0 42px;
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    h1 {
+      margin: 10px 0 15px;
+      color: var(--navy);
+      font-size: clamp(34px, 5vw, 59px);
+      line-height: 1.25;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 17px;
+      margin: 0 0 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-card {
+      background: var(--navy);
+      color: white;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border: 1px solid rgba(221,196,154,.23);
+      border-radius: 50%;
+      left: -70px;
+      top: -70px;
+    }
+
+    .hero-card .number {
+      color: var(--gold-light);
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .hero-card hr {
+      border: 0;
+      border-top: 1px solid rgba(255,255,255,.13);
+      margin: 20px 0;
+    }
+
+    .hero-card small { color: #d7e1e8; }
+
+    .notice {
+      padding: 12px 16px;
+      border: 1px solid #ead9b9;
+      border-radius: 13px;
+      color: #795b29;
+      background: #fff9ed;
+      font-size: 12px;
+      margin-bottom: 22px;
+    }
+
+    .catalog {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 8px 30px rgba(16,42,67,.04);
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 2fr repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .field { min-width: 0; }
+
+    .field label {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      margin: 0 3px 5px;
+    }
+
+    input, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--text);
+      border-radius: 11px;
+      padding: 11px 12px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(181,138,67,.12);
+    }
+
+    .filter-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .result-meta {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .text-button {
+      border: 0;
+      background: none;
+      color: var(--gold);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 10px 35px rgba(16,42,67,.045);
+      animation: enter .5s both;
+      animation-delay: var(--delay, 0ms);
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold-light);
+      box-shadow: var(--shadow);
+    }
+
+    .phone-art {
+      min-height: 190px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle, rgba(181,138,67,.16), transparent 60%),
+        #f2eee6;
+      position: relative;
+    }
+
+    .phone-shape {
+      width: 84px;
+      height: 145px;
+      border: 5px solid var(--navy);
+      border-radius: 19px;
+      background: linear-gradient(145deg, #fff, #e6dcc9);
+      box-shadow: 12px 14px 25px rgba(16,42,67,.13);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 800;
+      transition: transform .35s ease;
+    }
+
+    .card:hover .phone-shape {
+      transform: scale(1.045) rotate(-2deg);
+    }
+
+    .image-note {
+      position: absolute;
+      bottom: 8px;
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    .card-body { padding: 18px; }
+
+    .brand {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      font-size: 20px;
+      margin: 3px 0 8px;
+      line-height: 1.45;
+    }
+
+    .variants {
+      min-height: 42px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .price {
+      color: var(--navy);
+      font-size: 23px;
+      font-weight: 800;
+      margin-top: 12px;
+    }
+
+    .price small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 11px;
+    }
+
+    .badge {
+      padding: 3px 9px;
+      border-radius: 50px;
+      background: #f3eee5;
+      color: var(--navy-2);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+    }
+
+    .details-wrap, .compare-wrap {
+      padding: 40px 0 70px;
+    }
+
+    .back {
+      display: inline-block;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 25px;
+      box-shadow: 0 12px 40px rgba(16,42,67,.05);
+    }
+
+    .details-panel h2 {
+      color: var(--navy);
+      font-size: 32px;
+      margin: 5px 0 15px;
+    }
+
+    .big-price {
+      color: var(--navy);
+      font-size: 34px;
+      font-weight: 800;
+      margin: 18px 0 2px;
+    }
+
+    .gold-note {
+      color: #80612e;
+      background: #fff8e9;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      margin: 18px 0;
+    }
+
+    .contact-buttons {
+      display: grid;
+      gap: 9px;
+    }
+
+    .specs {
+      margin-top: 25px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .spec {
+      background: #f8f5ef;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .spec small {
+      display: block;
+      color: var(--muted);
+    }
+
+    .spec strong {
+      color: var(--navy);
+      font-size: 13px;
+    }
+
+    .pending {
+      color: var(--muted);
+      font-size: 12px;
+      border-right: 3px solid var(--gold-light);
+      padding-right: 12px;
+      margin-top: 20px;
+    }
+
+    .compare-selects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .table-scroll { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+
+    th, td {
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--navy);
+      background: #f8f4ec;
+    }
+
+    td:first-child {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .site-footer {
+      background: var(--navy);
+      color: #e7edf2;
+      padding: 42px 0 25px;
+      margin-top: 55px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 30px;
+    }
+
+    .site-footer h3 {
+      color: var(--gold-light);
+      margin-top: 0;
+    }
+
+    .site-footer a:hover { color: var(--gold-light); }
+    .site-footer p { font-size: 13px; }
+
+    .open { color: #74d7a8; font-weight: 800; }
+    .closed { color: #ffb4ab; font-weight: 800; }
+
+    .copyright {
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding-top: 18px;
+      margin-top: 25px;
+      color: #aebeca;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .floating-wa {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 40;
+      border-radius: 50px;
+      box-shadow: 0 12px 30px rgba(28,139,91,.28);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 25px;
+      right: 50%;
+      transform: translate(50%, 25px);
+      background: var(--navy);
+      color: white;
+      border-radius: 12px;
+      padding: 12px 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s;
+      z-index: 100;
+      font-size: 13px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(50%, 0);
+    }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 950px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+      .filters { grid-template-columns: 1fr 1fr; }
+      .filters .field:first-child { grid-column: 1 / -1; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .details-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 650px) {
+      .topbar-inner { min-height: 70px; }
+      nav a:not(:last-child) { display: none; }
+      .topbar .btn { display: none; }
+      .hero { padding-top: 40px; }
+      .grid { grid-template-columns: 1fr; }
+      .filters { grid-template-columns: 1fr; }
+      .filters .field:first-child { grid-column: auto; }
+      .compare-selects, .footer-grid { grid-template-columns: 1fr; }
+      .specs { grid-template-columns: 1fr; }
+      .details-panel h2 { font-size: 26px; }
+      .shell { width: min(100% - 22px, 1180px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="logo" href="#/" aria-label="كونكت للتقسيط">
+        <svg viewBox="0 0 50 50" aria-hidden="true">
+          <circle cx="25" cy="25" r="23" fill="#102a43"/>
+          <path d="M33 14a14 14 0 1 0 0 22"
+                fill="none" stroke="#ddc49a" stroke-width="4"
+                stroke-linecap="round"/>
+          <circle cx="34" cy="14" r="3" fill="#ddc49a"/>
+          <circle cx="34" cy="36" r="3" fill="#ddc49a"/>
+        </svg>
+        <span>
+          <strong>كونكت</strong>
+          <small>للتقسيط</small>
+        </span>
+      </a>
+
+      <nav>
+        <a href="#/">الموبايلات</a>
+        <a href="#/compare">المقارنة (<span id="compareCount">0</span>)</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+
+      <a class="btn btn-whatsapp"
+         href="https://wa.me/201277288222?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%83%D9%88%D9%86%D9%83%D8%AA"
+         target="_blank" rel="noopener noreferrer">
+        واتساب
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div id="homeView">
+      <section class="shell hero">
+        <div>
+          <div class="eyebrow">CONNECT • اختيارك أوضح</div>
+          <h1>موبايلك الجديد،<br>بسعر كاش واضح.</h1>
+          <p>
+            كل الأجهزة جديدة. تصفح الموبايلات، قارن بين جهازين،
+            واستفسر مباشرة على واتساب. التقسيط متاح — تواصل معنا
+            لمعرفة المقدم ومدة التقسيط.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalog">تصفح الموبايلات</a>
+            <a class="btn btn-outline"
+               href="https://www.facebook.com/share/1A186yVvrR/"
+               target="_blank" rel="noopener noreferrer">
+              تابعنا على فيسبوك
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="number" id="modelsCount">0</div>
+          <strong>موديلًا في الكتالوج</strong>
+          <hr>
+          <div class="number" id="variantsCount">0</div>
+          <strong>نسخة بأسعارها المعتمدة</strong>
+          <hr>
+          <small>يوميًا من 1 ظهرًا حتى 11 مساءً</small>
+        </aside>
+      </section>
+
+      <section class="shell" id="catalog">
+        <div class="notice">
+          نسخة معاينة للواجهة والأسعار. الصور والمواصفات والألوان الرسمية
+          تُضاف بعد مطابقتها مع مصادر الشركات، والأسعار المعروضة أسعار كاش.
+        </div>
+
+        <div class="catalog">
+          <div class="filters">
+            <div class="field">
+              <label for="search">ابحث عن موبايل</label>
+              <input id="search" type="search"
+                     placeholder="مثال: iPhone 16 أو Samsung">
+            </div>
+
+            <div class="field">
+              <label for="brandFilter">الماركة</label>
+              <select id="brandFilter">
+                <option value="">كل الماركات</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="storageFilter">التخزين</label>
+              <select id="storageFilter">
+                <option value="">كل المساحات</option>
+                <option value="64">64GB</option>
+                <option value="128">128GB</option>
+                <option value="256">256GB</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="networkFilter">الشبكة</label>
+              <select id="networkFilter">
+                <option value="">الكل</option>
+                <option value="5g">5G مذكور بالقائمة</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="maxPrice">السعر حتى</label>
+              <select id="maxPrice">
+                <option value="">بدون حد</option>
+                <option value="15000">15,000 جنيه</option>
+                <option value="20000">20,000 جنيه</option>
+                <option value="25000">25,000 جنيه</option>
+                <option value="30000">30,000 جنيه</option>
+                <option value="40000">40,000 جنيه</option>
+                <option value="60000">60,000 جنيه</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-footer">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <span class="result-meta" id="resultMeta"></span>
+              <button class="text-button" id="resetFilters" type="button">
+                مسح الفلاتر
+              </button>
+            </div>
+
+            <select id="sortBy" aria-label="ترتيب الأسعار"
+                    style="max-width:210px">
+              <option value="default">الترتيب الافتراضي</option>
+              <option value="asc">السعر: من الأقل للأعلى</option>
+              <option value="desc">السعر: من الأعلى للأقل</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid" id="phonesGrid"></div>
+
+        <div class="empty" id="emptyState" hidden>
+          لا توجد نتائج مطابقة. جرّب تغيير البحث أو الفلاتر.
+        </div>
+      </section>
+    </div>
+
+    <section id="detailsView" class="shell details-wrap" hidden></section>
+    <section id="compareView" class="shell compare-wrap" hidden></section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <h3>كونكت للتقسيط</h3>
+          <p>موبايلات جديدة وأسعار كاش واضحة.</p>
+          <p>التقسيط متاح — تواصل معنا لمعرفة المقدم ومدة التقسيط.</p>
+        </div>
+
+        <div>
+          <h3>واتساب فقط</h3>
+          <p>
+            <a href="https://wa.me/201277288222"
+               target="_blank" rel="noopener noreferrer">
+              +20 127 728 8222
+            </a>
+          </p>
+          <p>
+            <a href="https://wa.me/201008589021"
+               target="_blank" rel="noopener noreferrer">
+              +20 100 858 9021
+            </a>
+          </p>
+          <p>
+            <a href="https://www.facebook.com/share/1A186yVvrR/"
+               target="_blank" rel="noopener noreferrer">
+              صفحتنا على فيسبوك
+            </a>
+          </p>
+        </div>
+
+        <div>
+          <h3>مواعيد العمل</h3>
+          <p>يوميًا من الساعة 1 ظهرًا حتى 11 مساءً</p>
+          <p id="workStatus">جارٍ تحديد حالة العمل…</p>
+          <p>يمكنك إرسال رسالة واتساب في أي وقت.</p>
+        </div>
+      </div>
+
+      <div class="copyright">© كونكت للتقسيط — نسخة معاينة</div>
+    </div>
+  </footer>
+
+  <a class="btn btn-whatsapp floating-wa"
+     href="https://wa.me/201277288222?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%83%D9%88%D9%86%D9%83%D8%AA"
+     target="_blank" rel="noopener noreferrer">
+    استفسر واتساب
+  </a>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const PRICE_ROWS = `
+Samsung|Galaxy A27 5G|8|128|22450
+Samsung|Galaxy A18|8|256|23000
+Samsung|Galaxy A17 5G|8|256|23850
+Samsung|Galaxy A27 5G|8|256|26800
+Samsung|Galaxy A56 5G|8|256|26990
+Samsung|Galaxy A37 5G|8|256|29990
+Samsung|Galaxy A37 5G|12|256|34500
+Samsung|Galaxy A57 5G|8|256|34900
+Samsung|Galaxy A57 5G|12|256|36900
+Realme|C100i|4|64|10000
+Realme|C100i|4|128|11450
+Realme|C100X|6|128|13200
+Realme|C100|6|128|15675
+Realme|C85|8|256|17000
+Realme|C100|8|256|18300
+Realme|C85 Pro|8|256|18500
+Realme|16 5G|8|256|25600
+Realme|15 Pro 5G|12|256|31000
+Realme|16 Pro 5G|12|256|32500
+OPPO|A6x|4|64|10450
+OPPO|A6x|4|128|12450
+OPPO|A6|4|128|14190
+OPPO|A6|6|128|16190
+OPPO|A6|8|256|18290
+OPPO|A6 5G|8|256|21275
+OPPO|A7 Pro 5G|6|128|25300
+OPPO|A7 5G|6|256|27325
+OPPO|A7 Pro 5G|8|256|30360
+OPPO|Reno 15 F 5G|8|256|32390
+OPPO|Reno 16 F 5G|8|256|33400
+OPPO|Reno 15 F 5G|12|256|34425
+OPPO|Reno 16 F 5G|12|256|38490
+Honor|Choice T10|4|64|7800
+Honor|Play 20A|4|64|8490
+Honor|X5c Plus|4|128|9250
+Honor|Play 20A|4|128|9900
+Honor|X6c|4|128|11500
+Honor|X7e|6|128|12990
+Honor|X7e|6|256|16610
+Honor|X7e Plus 5G|6|128|17200
+Honor|600 Lite 5G|8|128|20300
+Honor|X7e Plus 5G|8|256|21000
+Honor|X9e Pro 5G|12|256|29000
+Honor|600 5G|8|256|31700
+Honor|600 5G|12|256|36850
+Apple|iPhone 16||128|59900
+    `.trim();
+
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const money = value =>
+      new Intl.NumberFormat("en-US").format(value) + " جنيه";
+
+    const PENDING = "قيد التوثيق من المصدر الرسمي";
+
+    const slugify = text => text
+      .toLowerCase()
+      .replace(/\+/g, "plus")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+
+    const groups = new Map();
+
+    PRICE_ROWS.split("\n").forEach(row => {
+      const [brand, name, ram, storage, price] = row.trim().split("|");
+      const key = brand + "|" + name;
+
+      if (!groups.has(key)) {
+        groups.set(key, {
+          id: slugify(brand + "-" + name),
+          brand,
+          name,
+          has5g: name.toUpperCase().includes("5G"),
+          variants: []
+        });
+      }
+
+      groups.get(key).variants.push({
+        id: (ram || "na") + "-" + storage,
+        ram: ram ? Number(ram) : null,
+        storage: Number(storage),
+        price: Number(price)
+      });
+    });
+
+    const models = [...groups.values()];
+    const modelMap = new Map(models.map(model => [model.id, model]));
+
+    const allItems = models.flatMap(model =>
+      model.variants.map(variant => ({ model, variant }))
+    );
+
+    const cheapest = model =>
+      [...model.variants].sort((a, b) => a.price - b.price)[0];
+
+    const itemKey = (model, variant) =>
+      model.id + "::" + variant.id;
+
+    function findItem(key) {
+      if (!key) return null;
+
+      const [modelId, variantId] = key.split("::");
+      const model = modelMap.get(modelId);
+      const variant = model?.variants.find(
+        item => item.id === variantId
+      );
+
+      return model && variant ? { model, variant } : null;
+    }
+
+    function variantText(variant) {
+      const ram = variant.ram
+        ? variant.ram + "GB رام / "
+        : "";
+
+      return ram + variant.storage + "GB تخزين";
+    }
+
+    function phoneArt() {
+      return `
+        <div class="phone-art">
+          <div class="phone-shape">CONNECT</div>
+          <span class="image-note">
+            الصورة الرسمية تُضاف بعد التوثيق
+          </span>
+        </div>
+      `;
+    }
+
+    function cardTemplate(model, index) {
+      const first = cheapest(model);
+
+      const variants = model.variants
+        .map(v => `${v.ram ? v.ram + "/" : ""}${v.storage}GB`)
+        .join(" • ");
+
+      return `
+        <article class="card"
+                 style="--delay:${Math.min(index, 8) * 40}ms">
+          ${phoneArt()}
+
+          <div class="card-body">
+            <div class="brand">${model.brand}</div>
+            <h3>${model.name}</h3>
+            <div class="variants">${variants}</div>
+
+            <div class="price">
+              ${money(first.price)}
+              <small>
+                ${model.variants.length > 1
+                  ? "يبدأ من — السعر كاش"
+                  : "السعر كاش"}
+              </small>
+            </div>
+
+            <div class="badges">
+              <span class="badge">جديد</span>
+              ${model.has5g
+                ? '<span class="badge">5G بالقائمة</span>'
+                : ""}
+              <span class="badge">
+                ${model.variants.length} نسخة
+              </span>
+            </div>
+
+            <div class="card-actions">
+              <a class="btn btn-primary"
+                 href="#/phone/${model.id}">
+                التفاصيل
+              </a>
+
+              <button class="btn btn-outline"
+                      type="button"
+                      data-compare="${itemKey(model, first)}">
+                + قارن
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCatalog() {
+      const query = $("#search").value.trim().toLowerCase();
+      const brand = $("#brandFilter").value;
+      const storage = $("#storageFilter").value;
+      const network = $("#networkFilter").value;
+      const maxPrice = Number($("#maxPrice").value || Infinity);
+      const sort = $("#sortBy").value;
+
+      let result = models.filter(model => {
+        const matchesSearch =
+          !query ||
+          `${model.brand} ${model.name}`
+            .toLowerCase()
+            .includes(query);
+
+        const matchesBrand =
+          !brand || model.brand === brand;
+
+        const matchesStorage =
+          !storage ||
+          model.variants.some(
+            v => v.storage === Number(storage)
+          );
+
+        const matchesNetwork =
+          !network || model.has5g;
+
+        const matchesPrice =
+          cheapest(model).price <= maxPrice;
+
+        return matchesSearch &&
+          matchesBrand &&
+          matchesStorage &&
+          matchesNetwork &&
+          matchesPrice;
+      });
+
+      if (sort === "asc") {
+        result.sort(
+          (a, b) => cheapest(a).price - cheapest(b).price
+        );
+      } else if (sort === "desc") {
+        result.sort(
+          (a, b) => cheapest(b).price - cheapest(a).price
+        );
+      }
+
+      $("#phonesGrid").innerHTML =
+        result.map(cardTemplate).join("");
+
+      $("#emptyState").hidden = result.length > 0;
+
+      $("#resultMeta").textContent =
+        `${result.length} موديل • ${allItems.length} نسخة في الكتالوج`;
+    }
+
+    function whatsappLink(number, model, variant) {
+      const deployed =
+        location.protocol === "http:" ||
+        location.protocol === "https:";
+
+      const url =
+        `${location.href.split("#")[0]}#/phone/${model.id}` +
+        `?v=${encodeURIComponent(variant.id)}`;
+
+      const message = [
+        "مرحبًا كونكت، أريد الاستفسار عن:",
+        `${model.brand} ${model.name}`,
+        `النسخة: ${variantText(variant)}`,
+        `السعر الكاش: ${money(variant.price)}`,
+        "وأريد معرفة المقدم ومدة التقسيط.",
+        deployed ? `رابط الجهاز: ${url}` : ""
+      ].filter(Boolean).join("\n");
+
+      return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+    }
+
+    function showPhone(modelId, variantId) {
+      const model = modelMap.get(modelId);
+
+      if (!model) {
+        location.hash = "#/";
+        return;
+      }
+
+      const variant =
+        model.variants.find(v => v.id === variantId) ||
+        cheapest(model);
+
+      $("#homeView").hidden = true;
+      $("#compareView").hidden = true;
+      $("#detailsView").hidden = false;
+
+      $("#detailsView").innerHTML = `
+        <a class="back" href="#/">
+          → العودة إلى كل الموبايلات
+        </a>
+
+        <div class="details-grid">
+          <div class="panel">${phoneArt()}</div>
+
+          <div class="panel details-panel">
+            <div class="brand">${model.brand}</div>
+            <h2>${model.name}</h2>
+
+            <span class="badge">جهاز جديد</span>
+
+            ${model.has5g
+              ? '<span class="badge">5G مذكور في قائمة الأسعار</span>'
+              : ""}
+
+            <div class="field" style="margin-top:20px">
+              <label for="variantSelect">اختر النسخة</label>
+              <select id="variantSelect">
+                ${model.variants.map(v => `
+                  <option value="${v.id}"
+                    ${v.id === variant.id ? "selected" : ""}>
+                    ${variantText(v)} — ${money(v.price)}
+                  </option>
+                `).join("")}
+              </select>
+            </div>
+
+            <div class="big-price">${money(variant.price)}</div>
+            <strong>السعر كاش</strong>
+
+            <div class="gold-note">
+              التقسيط متاح — تواصل معنا لمعرفة المقدم ومدة التقسيط.
+            </div>
+
+            <div class="contact-buttons">
+              <a class="btn btn-whatsapp"
+                 href="${whatsappLink("201277288222", model, variant)}"
+                 target="_blank" rel="noopener noreferrer">
+                استفسر على واتساب — الرقم الأول
+              </a>
+
+              <a class="btn btn-outline"
+                 href="${whatsappLink("201008589021", model, variant)}"
+                 target="_blank" rel="noopener noreferrer">
+                استفسر على واتساب — الرقم الثاني
+              </a>
+
+              <button class="btn btn-primary"
+                      type="button"
+                      data-compare="${itemKey(model, variant)}">
+                أضف النسخة للمقارنة
+              </button>
+            </div>
+
+            <div class="specs">
+              <div class="spec">
+                <small>الرام</small>
+                <strong>
+                  ${variant.ram ? variant.ram + "GB" : PENDING}
+                </strong>
+              </div>
+
+              <div class="spec">
+                <small>التخزين</small>
+                <strong>${variant.storage}GB</strong>
+              </div>
+
+              <div class="spec">
+                <small>المعالج</small>
+                <strong>${PENDING}</strong>
+              </div>
+
+              <div class="spec">
+                <small>الشاشة</small>
+                <strong>${PENDING}</strong>
+              </div>
+
+              <div class="spec">
+                <small>الكاميرات</small>
+                <strong>${PENDING}</strong>
+              </div>
+
+              <div class="spec">
+                <small>البطارية والشحن</small>
+                <strong>${PENDING}</strong>
+              </div>
+
+              <div class="spec">
+                <small>نظام التشغيل</small>
+                <strong>${PENDING}</strong>
+              </div>
+
+              <div class="spec">
+                <small>شهادة IP</small>
+                <strong>${PENDING}</strong>
+              </div>
+            </div>
+
+            <p class="pending">
+              لم تُضف مواصفات من الذاكرة. تُطابق الشاشة والمعالج
+              والكاميرات والبطارية وشهادة مقاومة المياه والأبعاد
+              وباقي التفاصيل مع صفحة الشركة الرسمية قبل النشر.
+            </p>
+
+            <p class="pending">
+              الألوان المعروضة في النسخة النهائية ستكون ألوان
+              الموديل الرسمية، وتوفر اللون يُؤكد عند الطلب.
+              الألوان والصور قيد التوثيق حاليًا.
+            </p>
+          </div>
+        </div>
+      `;
+
+      $("#variantSelect").addEventListener("change", event => {
+        location.hash =
+          `#/phone/${model.id}?v=${encodeURIComponent(event.target.value)}`;
+      });
+    }
+
+    let compareKeys = [];
+
+    try {
+      compareKeys = JSON.parse(
+        localStorage.getItem("connectCompare") || "[]"
+      )
+        .filter(key => findItem(key))
+        .slice(0, 2);
+    } catch {
+      compareKeys = [];
+    }
+
+    function saveCompare() {
+      try {
+        localStorage.setItem(
+          "connectCompare",
+          JSON.stringify(compareKeys)
+        );
+      } catch {}
+
+      $("#compareCount").textContent = compareKeys.length;
+    }
+
+    let toastTimer;
+
+    function toast(message) {
+      const element = $("#toast");
+      element.textContent = message;
+      element.classList.add("show");
+
+      clearTimeout(toastTimer);
+
+      toastTimer = setTimeout(
+        () => element.classList.remove("show"),
+        2600
+      );
+    }
+
+    function addCompare(key) {
+      if (compareKeys.includes(key)) {
+        toast("هذه النسخة موجودة بالفعل في المقارنة");
+        return;
+      }
+
+      if (compareKeys.length >= 2) {
+        toast("المقارنة بين نسختين فقط؛ امسح المقارنة أولًا");
+        return;
+      }
+
+      compareKeys.push(key);
+      saveCompare();
+      toast("تمت الإضافة للمقارنة");
+    }
+
+    function compareOptions(selected) {
+      return `
+        <option value="">اختر موبايلًا ونسخته…</option>
+
+        ${allItems.map(({ model, variant }) => {
+          const key = itemKey(model, variant);
+
+          return `
+            <option value="${key}"
+              ${key === selected ? "selected" : ""}>
+              ${model.brand} ${model.name} —
+              ${variantText(variant)} — ${money(variant.price)}
+            </option>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function comparisonTable(first, second) {
+      if (!first || !second) {
+        return `
+          <div class="empty">
+            اختر نسختين لعرض المقارنة، أو استخدم زر «قارن»
+            من كروت الموبايلات.
+          </div>
+        `;
+      }
+
+      if (
+        itemKey(first.model, first.variant) ===
+        itemKey(second.model, second.variant)
+      ) {
+        return `
+          <div class="empty">
+            اختر نسختين مختلفتين للمقارنة.
+          </div>
+        `;
+      }
+
+      const rows = [
+        [
+          "الموديل",
+          first.model.brand + " " + first.model.name,
+          second.model.brand + " " + second.model.name
+        ],
+        [
+          "السعر الكاش",
+          money(first.variant.price),
+          money(second.variant.price)
+        ],
+        [
+          "الرام",
+          first.variant.ram
+            ? first.variant.ram + "GB"
+            : PENDING,
+          second.variant.ram
+            ? second.variant.ram + "GB"
+            : PENDING
+        ],
+        [
+          "التخزين",
+          first.variant.storage + "GB",
+          second.variant.storage + "GB"
+        ],
+        [
+          "5G",
+          first.model.has5g
+            ? "مذكور في قائمة الأسعار"
+            : PENDING,
+          second.model.has5g
+            ? "مذكور في قائمة الأسعار"
+            : PENDING
+        ],
+        ["المعالج", PENDING, PENDING],
+        ["الشاشة والدقة ومعدل التحديث", PENDING, PENDING],
+        ["الكاميرات", PENDING, PENDING],
+        ["البطارية والشحن", PENDING, PENDING],
+        ["نظام التشغيل", PENDING, PENDING],
+        ["شهادة IP", PENDING, PENDING],
+        ["الأبعاد والوزن", PENDING, PENDING]
+      ];
+
+      return `
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>وجه المقارنة</th>
+                <th>${first.model.name}</th>
+                <th>${second.model.name}</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              ${rows.map(row => `
+                <tr>
+                  <td>${row[0]}</td>
+                  <td>${row[1]}</td>
+                  <td>${row[2]}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+
+        <p class="pending">
+          لا تُستنتج مواصفة غير موثقة على أنها غير مدعومة.
+        </p>
+      `;
+    }
+
+    function showCompare() {
+      const first = findItem(compareKeys[0]);
+      const second = findItem(compareKeys[1]);
+
+      $("#homeView").hidden = true;
+      $("#detailsView").hidden = true;
+      $("#compareView").hidden = false;
+
+      $("#compareView").innerHTML = `
+        <a class="back" href="#/">
+          → العودة إلى الموبايلات
+        </a>
+
+        <div class="eyebrow">اختيار أوضح</div>
+        <h1 style="font-size:38px">مقارنة بين جهازين</h1>
+
+        <div class="panel">
+          <div class="compare-selects">
+            <div class="field">
+              <label for="compareA">الجهاز الأول</label>
+              <select id="compareA">
+                ${compareOptions(compareKeys[0])}
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="compareB">الجهاز الثاني</label>
+              <select id="compareB">
+                ${compareOptions(compareKeys[1])}
+              </select>
+            </div>
+          </div>
+
+          <button class="text-button"
+                  id="clearCompare"
+                  type="button">
+            مسح المقارنة
+          </button>
+
+          ${comparisonTable(first, second)}
+        </div>
+      `;
+
+      function updateComparison() {
+        compareKeys = [
+          $("#compareA").value,
+          $("#compareB").value
+        ].filter(Boolean);
+
+        saveCompare();
+        showCompare();
+      }
+
+      $("#compareA").addEventListener(
+        "change",
+        updateComparison
+      );
+
+      $("#compareB").addEventListener(
+        "change",
+        updateComparison
+      );
+
+      $("#clearCompare").addEventListener("click", () => {
+        compareKeys = [];
+        saveCompare();
+        showCompare();
+      });
+    }
+
+    function updateWorkStatus() {
+      try {
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Africa/Cairo",
+          hour: "2-digit",
+          minute: "2-digit",
+          hourCycle: "h23"
+        }).formatToParts(new Date());
+
+        const hour = Number(
+          parts.find(p => p.type === "hour").value
+        );
+
+        const minute = Number(
+          parts.find(p => p.type === "minute").value
+        );
+
+        const currentMinutes = hour * 60 + minute;
+
+        const isOpen =
+          currentMinutes >= 13 * 60 &&
+          currentMinutes < 23 * 60;
+
+        $("#workStatus").innerHTML = isOpen
+          ? '<span class="open">● مفتوح الآن</span> — حسب توقيت مصر'
+          : '<span class="closed">● مغلق الآن</span> — واتساب متاح لإرسال الرسائل';
+      } catch {
+        $("#workStatus").textContent =
+          "يوميًا من 1 ظهرًا حتى 11 مساءً";
+      }
+    }
+
+    document.addEventListener("click", event => {
+      const button = event.target.closest("[data-compare]");
+
+      if (button) {
+        addCompare(button.dataset.compare);
+      }
+    });
+
+    [
+      "brandFilter",
+      "storageFilter",
+      "networkFilter",
+      "maxPrice",
+      "sortBy"
+    ].forEach(id => {
+      $("#" + id).addEventListener("change", renderCatalog);
+    });
+
+    $("#search").addEventListener("input", renderCatalog);
+
+    $("#resetFilters").addEventListener("click", () => {
+      $("#search").value = "";
+      $("#brandFilter").value = "";
+      $("#storageFilter").value = "";
+      $("#networkFilter").value = "";
+      $("#maxPrice").value = "";
+      $("#sortBy").value = "default";
+
+      renderCatalog();
+    });
+
+    function router() {
+      const hash = location.hash || "#/";
+      const [path, query = ""] = hash.slice(2).split("?");
+      const parts = path.split("/");
+
+      if (parts[0] === "phone" && parts[1]) {
+        showPhone(
+          parts[1],
+          new URLSearchParams(query).get("v")
+        );
+
+        window.scrollTo(0, 0);
+        return;
+      }
+
+      if (parts[0] === "compare") {
+        showCompare();
+        window.scrollTo(0, 0);
+        return;
+      }
+
+      $("#homeView").hidden = false;
+      $("#detailsView").hidden = true;
+      $("#compareView").hidden = true;
+
+      if (hash === "#contact") {
+        setTimeout(
+          () => $("#contact").scrollIntoView(),
+          0
+        );
+      }
+    }
+
+    [...new Set(models.map(model => model.brand))]
+      .forEach(brand => {
+        $("#brandFilter").insertAdjacentHTML(
+          "beforeend",
+          `<option value="${brand}">${brand}</option>`
+        );
+      });
+
+    $("#modelsCount").textContent = models.length;
+    $("#variantsCount").textContent = allItems.length;
+
+    saveCompare();
+    renderCatalog();
+    updateWorkStatus();
+
+    setInterval(updateWorkStatus, 60000);
+
+    window.addEventListener("hashchange", router);
+    router();
+  </script>
+</body>
+</html>
